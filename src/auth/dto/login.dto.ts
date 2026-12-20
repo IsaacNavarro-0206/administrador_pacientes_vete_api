@@ -1,0 +1,13 @@
+import { IsNotEmpty, IsString } from 'class-validator';
+import { Trim } from '../../common/trim.decorator.js';
+
+export class LoginDto {
+  @Trim()
+  @IsString()
+  @IsNotEmpty()
+  email: string;
+
+  @IsString()
+  @IsNotEmpty()
+  password: string;
+}
