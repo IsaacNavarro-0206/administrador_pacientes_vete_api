@@ -3,7 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { JwtModule } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
 import { MailModule } from '../mail/mail.module.js';
-import { VeterinariosModule } from '../veterinarios/veterinarios.module.js';
+import { VetsModule } from '../veterinarios/vets.module.js';
 import { AuthController } from './auth.controller.js';
 import { AuthService } from './auth.service.js';
 import { JwtStrategy } from './strategies/jwt.strategy.js';
@@ -18,7 +18,7 @@ import { JwtStrategy } from './strategies/jwt.strategy.js';
         signOptions: { expiresIn: '30d' },
       }),
     }),
-    VeterinariosModule,
+    VetsModule,
     MailModule,
   ],
   controllers: [AuthController],

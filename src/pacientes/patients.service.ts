@@ -5,7 +5,7 @@ import {
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { isValidObjectId, type Model } from 'mongoose';
-import type { VetDocument } from '../veterinarios/entities/veterinario.entity.js';
+import type { VetDocument } from '../veterinarios/entities/vet.entity.js';
 import { CreatePatientDto } from './dto/create-patient.dto.js';
 import { UpdatePatientDto } from './dto/update-patient.dto.js';
 import { Patient, type PatientDocument } from './entities/patient.entity.js';
