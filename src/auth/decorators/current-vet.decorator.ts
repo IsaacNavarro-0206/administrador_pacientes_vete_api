@@ -1,5 +1,5 @@
 import { createParamDecorator, type ExecutionContext } from '@nestjs/common';
-import type { VetDocument } from '../../veterinarios/entities/veterinario.entity.js';
+import type { VetDocument } from '../../veterinarios/entities/vet.entity.js';
 
 // Vet authenticated by JwtAuthGuard
 export const CurrentVet = createParamDecorator(

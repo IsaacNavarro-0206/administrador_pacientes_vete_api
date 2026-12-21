@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
-import { VeterinariosService } from '../../veterinarios/veterinarios.service.js';
+import { VetsService } from '../../veterinarios/vets.service.js';
 
 export interface JwtPayload {
   id: string;
@@ -12,7 +12,7 @@ export interface JwtPayload {
 export class JwtStrategy extends PassportStrategy(Strategy) {
   constructor(
     config: ConfigService,
-    private readonly veterinariosService: VeterinariosService,
+    private readonly vetsService: VetsService,
   ) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
@@ -21,6 +21,6 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   }
 
   validate({ id }: JwtPayload) {
-    return this.veterinariosService.findProfile(id);
+    return this.vetsService.findProfile(id);
   }
 }

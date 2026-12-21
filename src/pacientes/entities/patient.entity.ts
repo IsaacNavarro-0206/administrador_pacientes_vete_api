@@ -4,7 +4,7 @@ import {
   Schema as MongooseSchema,
   Types,
 } from 'mongoose';
-import { Veterinario } from '../../veterinarios/entities/veterinario.entity.js';
+import { Veterinario } from '../../veterinarios/entities/vet.entity.js';
 
 export type PatientDocument = HydratedDocument<Patient>;
 

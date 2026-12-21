@@ -8,8 +8,8 @@ import {
   Put,
   UseGuards,
 } from '@nestjs/common';
-import { CreateVeterinarioDto } from '../veterinarios/dto/create-veterinario.dto.js';
-import type { VetDocument } from '../veterinarios/entities/veterinario.entity.js';
+import { CreateVetDto } from '../veterinarios/dto/create-vet.dto.js';
+import type { VetDocument } from '../veterinarios/entities/vet.entity.js';
 import { AuthService } from './auth.service.js';
 import { CurrentVet } from './decorators/current-vet.decorator.js';
 import { UpdatePasswordDto } from './dto/update-password.dto.js';
@@ -24,7 +24,7 @@ export class AuthController {
 
   @Post()
   @HttpCode(200)
-  register(@Body() createVeterinarioDto: CreateVeterinarioDto) {
+  register(@Body() createVeterinarioDto: CreateVetDto) {
     return this.authService.register(createVeterinarioDto);
   }
 

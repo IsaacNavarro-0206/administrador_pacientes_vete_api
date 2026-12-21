@@ -11,7 +11,7 @@ import {
 } from '@nestjs/common';
 import { CurrentVet } from '../auth/decorators/current-vet.decorator.js';
 import { JwtAuthGuard } from '../auth/jwt-auth/jwt-auth.guard.js';
-import type { VetDocument } from '../veterinarios/entities/veterinario.entity.js';
+import type { VetDocument } from '../veterinarios/entities/vet.entity.js';
 import { CreatePatientDto } from './dto/create-patient.dto.js';
 import { UpdatePatientDto } from './dto/update-patient.dto.js';
 import { PatientsService } from './patients.service.js';
