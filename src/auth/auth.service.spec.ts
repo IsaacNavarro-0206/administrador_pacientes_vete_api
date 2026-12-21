@@ -3,7 +3,7 @@ import { JwtService } from '@nestjs/jwt';
 import { Test } from '@nestjs/testing';
 import bcrypt from 'bcrypt';
 import { MailService } from '../mail/mail.service.js';
-import { VeterinariosService } from '../veterinarios/veterinarios.service.js';
+import { VetsService } from '../veterinarios/vets.service.js';
 import { AuthService } from './auth.service.js';
 
 describe('AuthService.login', () => {
@@ -16,7 +16,7 @@ describe('AuthService.login', () => {
     const module = await Test.createTestingModule({
       providers: [
         AuthService,
-        { provide: VeterinariosService, useValue: { findByEmail } },
+        { provide: VetsService, useValue: { findByEmail } },
         { provide: JwtService, useValue: { signAsync: async () => 'jwt' } },
         { provide: MailService, useValue: {} },
       ],
