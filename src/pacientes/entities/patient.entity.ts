@@ -4,7 +4,7 @@ import {
   Schema as MongooseSchema,
   Types,
 } from 'mongoose';
-import { Veterinario } from '../../veterinarios/entities/vet.entity.js';
+import { Vet } from '../../veterinarios/entities/vet.entity.js';
 
 export type PatientDocument = HydratedDocument<Patient>;
 
@@ -26,7 +26,7 @@ export class Patient {
   @Prop({ type: String, required: true })
   symptoms: string;
 
-  @Prop({ type: MongooseSchema.Types.ObjectId, ref: Veterinario.name })
+  @Prop({ type: MongooseSchema.Types.ObjectId, ref: Vet.name })
   vet: Types.ObjectId;
 }
 
