@@ -26,68 +26,68 @@ export class AuthService {
       throw new BadRequestException({ msg: 'User already registered' });
     }
 
-    const veterinario = await this.vetsService.create(dto);
+    const vet = await this.vetsService.create(dto);
 
     // Not awaited, so that sending does not delay the response
     void this.mailService.sendConfirmation({
-      nombre: veterinario.nombre,
-      email: veterinario.email,
-      token: veterinario.token!,
+      nombre: vet.name,
+      email: vet.email,
+      token: vet.token!,
     });
 
-    return veterinario;
+    return vet;
   }
 
   async confirm(token: string) {
-    const veterinario = await this.vetsService.findByToken(token);
-    if (!veterinario) {
+    const vet = await this.vetsService.findByToken(token);
+    if (!vet) {
       throw new NotFoundException({ msg: 'Invalid token' });
     }
 
-    veterinario.token = null;
-    veterinario.confirmado = true;
-    await veterinario.save();
+    vet.token = null;
+    vet.confirmed = true;
+    await vet.save();
 
     return { msg: 'User confirmed successfully' };
   }
 
   async login({ email, password }: LoginDto) {
-    const veterinario = await this.vetsService.findByEmail(email);
-    if (!veterinario) {
+    const vet = await this.vetsService.findByEmail(email);
+    if (!vet) {
       throw new NotFoundException({ msg: 'User does not exist' });
     }
 
-    if (!veterinario.confirmado) {
+    if (!vet.confirmed) {
       throw new ForbiddenException({
         msg: 'Your account has not been confirmed yet',
       });
     }
 
-    if (!(await bcrypt.compare(password, veterinario.password))) {
+    if (!(await bcrypt.compare(password, vet.password))) {
       throw new ForbiddenException({ msg: 'Incorrect password' });
     }
 
     return {
-      _id: veterinario._id,
-      nombre: veterinario.nombre,
-      email: veterinario.email,
-      token: await this.jwtService.signAsync({ id: veterinario.id }),
+      _id: vet._id,
+      name: vet.name,
+      email: vet.email,
+      token: await this.jwtService.signAsync({ id: vet.id }),
     };
   }
 
   async forgotPassword(email: string) {
-    const veterinario = await this.vetsService.findByEmail(email);
-    if (!veterinario) {
+    const vet = await this.vetsService.findByEmail(email);
+    if (!vet) {
       throw new BadRequestException({ msg: 'User does not exist' });
     }
 
     const token = generateToken();
-    veterinario.token = token;
-    await veterinario.save();
+    vet.token = token;
+    await vet.save();
 
     void this.mailService.sendPasswordReset({
-      nombre: veterinario.nombre,
-      email: veterinario.email,
+      nombre: vet.name,
+      email: vet.email,
       token,
     });
 
@@ -103,14 +103,14 @@ export class AuthService {
   }
 
   async resetPassword(token: string, password: string) {
-    const veterinario = await this.vetsService.findByToken(token);
-    if (!veterinario) {
+    const vet = await this.vetsService.findByToken(token);
+    if (!vet) {
       throw new BadRequestException({ msg: 'Something went wrong' });
     }
 
-    veterinario.token = null;
-    veterinario.password = password;
-    await veterinario.save();
+    vet.token = null;
+    vet.password = password;
+    await vet.save();
 
     return { msg: 'Password changed successfully' };
   }
@@ -119,19 +119,19 @@ export class AuthService {
     id: string,
     { currentPassword, newPassword }: UpdatePasswordDto,
   ) {
-    const veterinario = await this.vetsService.findById(id);
-    if (!veterinario) {
+    const vet = await this.vetsService.findById(id);
+    if (!vet) {
       throw new BadRequestException({ msg: 'Something went wrong' });
     }
 
-    if (!(await bcrypt.compare(currentPassword, veterinario.password))) {
+    if (!(await bcrypt.compare(currentPassword, vet.password))) {
       throw new BadRequestException({
         msg: 'The current password is incorrect',
       });
     }
 
-    veterinario.password = newPassword;
-    await veterinario.save();
+    vet.password = newPassword;
+    await vet.save();
 
     return { msg: 'Password updated' };
   }
