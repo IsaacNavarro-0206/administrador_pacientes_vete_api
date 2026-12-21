@@ -2,7 +2,7 @@ import { ForbiddenException, NotFoundException } from '@nestjs/common';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test } from '@nestjs/testing';
 import { Types } from 'mongoose';
-import type { VetDocument } from '../veterinarios/entities/veterinario.entity.js';
+import type { VetDocument } from '../veterinarios/entities/vet.entity.js';
 import { Patient } from './entities/patient.entity.js';
 import { PatientsService } from './patients.service.js';
 
